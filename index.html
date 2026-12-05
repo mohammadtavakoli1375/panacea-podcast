@@ -26,7 +26,7 @@
     }
     :root { --bg:#07131c; --gold:#c9a44a; --text:#e8e4d8; }
     * { box-sizing: border-box; }
-    html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, label, li, span {
+    html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, label, li, span, figcaption {
       font-family: Vazirmatn, sans-serif;
     }
     body { margin:0; font-weight:400; background:var(--bg); color:var(--text); }
@@ -37,6 +37,9 @@
     p { line-height:1.9; }
     a.rss { display:inline-block; margin-top:1rem; color:#07131c; background:var(--gold); text-decoration:none; padding:.7rem 1.2rem; border-radius:999px; font-weight:700; }
     a.rss:hover { filter: brightness(1.08); }
+    .player { margin: 1.6rem 0 0.4rem; }
+    .player figcaption { color: var(--gold); font-weight: 700; margin-bottom: 0.65rem; }
+    .player audio { width: 100%; direction: ltr; }
   </style>
 </head>
 <body>
@@ -45,6 +48,12 @@
     <h1>پاناسیا</h1>
     <p class="tag">هر قرص، یه قصه</p>
     <p>پاناسیا | هر قرص، یه قصه — پادکستی درباره‌ی دارو، به زبون ساده، برای همه‌ی مردم. دکتر محمد توکلی، داروساز، در هر قسمت قصه‌ی یه دارو رو تعریف می‌کنه: تاریخچه‌ی کشفش، اینکه توی بدن چطور کار می‌کنه، و اینکه چرا هنوز مهمه.</p>
+    <figure class="player">
+      <figcaption>تریلر پاناسیا</figcaption>
+      <audio controls preload="metadata" src="episodes/panacea-trailer.mp3">
+        مرورگر شما پخش صدا را پشتیبانی نمی‌کند. <a href="episodes/panacea-trailer.mp3">دانلود تریلر</a>
+      </audio>
+    </figure>
     <p><a class="rss" href="feed.xml">فید RSS پادکست</a></p>
   </main>
 </body>

@@ -23,33 +23,44 @@ jobs:
         run: |
           set -euo pipefail
           changed=0
+          decode_src() {
+            local dest="$1"
+            if [ -f "${dest}.b64" ]; then
+              base64 -d "${dest}.b64" > "$dest"
+              return 0
+            fi
+            if ls "${dest}.b64."* >/dev/null 2>&1; then
+              cat $(ls "${dest}.b64."* | sort) | base64 -d > "$dest"
+              return 0
+            fi
+            return 1
+          }
           decode_if_missing() {
             local dest="$1"
-            local b64="$2"
-            local check="$3"
+            local check="$2"
             if [ -f "$dest" ]; then
               echo "$dest already present ($(wc -c < "$dest") bytes)"
               return
             fi
-            if [ ! -f "$b64" ]; then
-              echo "$b64 missing" >&2
+            mkdir -p "$(dirname "$dest")"
+            if ! decode_src "$dest"; then
+              echo "no base64 source for $dest" >&2
               exit 1
             fi
-            mkdir -p "$(dirname "$dest")"
-            base64 -d "$b64" > "$dest"
             python3 -c "$check"
             git add "$dest"
             changed=1
           }
           if [ -f cover.jpg.b64 ]; then
-            decode_if_missing cover.jpg cover.jpg.b64 "d=open('cover.jpg','rb').read(3); assert d[:2]==b'\\xff\\xd8', d[:3]"
+            decode_if_missing cover.jpg "d=open('cover.jpg','rb').read(3); assert d[:2]==b'\\xff\\xd8', d[:3]"
           fi
-          decode_if_missing fonts/Vazirmatn-Regular.woff2 fonts/Vazirmatn-Regular.woff2.b64 "d=open('fonts/Vazirmatn-Regular.woff2','rb').read(4); assert d==b'wOF2', d"
-          decode_if_missing fonts/Vazirmatn-Bold.woff2 fonts/Vazirmatn-Bold.woff2.b64 "d=open('fonts/Vazirmatn-Bold.woff2','rb').read(4); assert d==b'wOF2', d"
+          decode_if_missing fonts/Vazirmatn-Regular.woff2 "d=open('fonts/Vazirmatn-Regular.woff2','rb').read(4); assert d==b'wOF2', d"
+          decode_if_missing fonts/Vazirmatn-Bold.woff2 "d=open('fonts/Vazirmatn-Bold.woff2','rb').read(4); assert d==b'wOF2', d"
+          decode_if_missing episodes/panacea-trailer.mp3 "d=open('episodes/panacea-trailer.mp3','rb').read(3); assert d[:3]==b'ID3' or d[:2]==b'\\xff\\xfb' or d[:2]==b'\\xff\\xf3' or d[:2]==b'\\xff\\xfa'"
           if [ "$changed" -eq 1 ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Add decoded binary assets (cover, Vazirmatn woff2)"
+            git commit -m "Add decoded binary assets (cover, fonts, trailer)"
             git push
           fi
 
@@ -65,7 +76,8 @@ jobs:
           ref: main
       - name: Prepare site
         run: |
-          mkdir -p _site/fonts
+          set -euo pipefail
+          mkdir -p _site/fonts _site/episodes
           if [ ! -f cover.jpg ] && [ -f cover.jpg.b64 ]; then
             base64 -d cover.jpg.b64 > cover.jpg
           fi
@@ -79,6 +91,16 @@ jobs:
               exit 1
             fi
           done
+          if [ -f episodes/panacea-trailer.mp3 ]; then
+            cp episodes/panacea-trailer.mp3 _site/episodes/
+          elif [ -f episodes/panacea-trailer.mp3.b64 ]; then
+            base64 -d episodes/panacea-trailer.mp3.b64 > _site/episodes/panacea-trailer.mp3
+          elif ls episodes/panacea-trailer.mp3.b64.* >/dev/null 2>&1; then
+            cat $(ls episodes/panacea-trailer.mp3.b64.* | sort) | base64 -d > _site/episodes/panacea-trailer.mp3
+          else
+            echo "missing trailer mp3" >&2
+            exit 1
+          fi
           cp index.html feed.xml cover.jpg _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
