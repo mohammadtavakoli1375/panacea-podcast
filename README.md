@@ -2,9 +2,20 @@
 
 فید RSS و صفحه‌ی پادکست «پاناسیا»، میزبانی‌شده روی GitHub Pages.
 
-- سایت: https://mohammadtavakoli1375.github.io/panacea-podcast/
+- مخزن: https://github.com/mohammadtavakoli1375/panacea-podcast
+- سایت (بعد از فعال‌شدن Pages): https://mohammadtavakoli1375.github.io/panacea-podcast/
 - فید: https://mohammadtavakoli1375.github.io/panacea-podcast/feed.xml
 - کاور: https://mohammadtavakoli1375.github.io/panacea-podcast/cover.jpg
+
+## یک‌بار: فعال‌کردن GitHub Pages
+
+کانکتور GitHub و توکن Actions اجازه‌ی ساخت سایت Pages را ندارند (`403 Resource not accessible by integration`). بعد از این کار، ورک‌فلو `Deploy GitHub Pages` خودش دیپلوی می‌کند:
+
+1. برو به [Settings → Pages](https://github.com/mohammadtavakoli1375/panacea-podcast/settings/pages)
+2. در بخش Build and deployment، Source را روی **GitHub Actions** بگذار و ذخیره کن
+3. از تب Actions، ورک‌فلوی «Deploy GitHub Pages» را با **Run workflow** دوباره اجرا کن
+
+تا آن لحظه آدرس‌های `github.io` خطای 404 می‌دهند. فایل‌ها روی شاخه‌ی `main` آماده‌اند.
 
 ## افزودن قسمت جدید
 
