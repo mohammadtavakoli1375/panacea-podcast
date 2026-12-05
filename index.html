@@ -7,14 +7,33 @@
   <meta name="description" content="پادکستی درباره‌ی دارو، به زبون ساده، برای همه‌ی مردم. دکتر محمد توکلی.">
   <link rel="alternate" type="application/rss+xml" title="پاناسیا RSS" href="feed.xml">
   <link rel="icon" type="image/jpeg" href="cover.jpg">
+  <link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("fonts/Vazirmatn-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("fonts/Vazirmatn-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
     :root { --bg:#07131c; --gold:#c9a44a; --text:#e8e4d8; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: Tahoma, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+    html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, label, li, span {
+      font-family: Vazirmatn, sans-serif;
+    }
+    body { margin:0; font-weight:400; background:var(--bg); color:var(--text); }
     main { max-width: 28rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; text-align:center; }
     img.cover { width:100%; max-width:420px; height:auto; border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
     h1 { font-weight:700; margin:1.25rem 0 .35rem; font-size:2rem; }
-    .tag { color:var(--gold); margin:0 0 1rem; font-size:1.05rem; }
+    .tag { color:var(--gold); margin:0 0 1rem; font-size:1.05rem; font-weight:400; }
     p { line-height:1.9; }
     a.rss { display:inline-block; margin-top:1rem; color:#07131c; background:var(--gold); text-decoration:none; padding:.7rem 1.2rem; border-radius:999px; font-weight:700; }
     a.rss:hover { filter: brightness(1.08); }

@@ -15,31 +15,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  commit-cover:
+  commit-binaries:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode cover.jpg and commit if missing
+      - name: Decode binary assets and commit if missing
         run: |
           set -euo pipefail
-          if [ ! -f cover.jpg.b64 ]; then
-            echo "cover.jpg.b64 missing" >&2
-            exit 1
+          changed=0
+          decode_if_missing() {
+            local dest="$1"
+            local b64="$2"
+            local check="$3"
+            if [ -f "$dest" ]; then
+              echo "$dest already present ($(wc -c < "$dest") bytes)"
+              return
+            fi
+            if [ ! -f "$b64" ]; then
+              echo "$b64 missing" >&2
+              exit 1
+            fi
+            mkdir -p "$(dirname "$dest")"
+            base64 -d "$b64" > "$dest"
+            python3 -c "$check"
+            git add "$dest"
+            changed=1
+          }
+          if [ -f cover.jpg.b64 ]; then
+            decode_if_missing cover.jpg cover.jpg.b64 "d=open('cover.jpg','rb').read(3); assert d[:2]==b'\\xff\\xd8', d[:3]"
           fi
-          if [ -f cover.jpg ]; then
-            echo "cover.jpg already present ($(wc -c < cover.jpg) bytes)"
-            exit 0
+          decode_if_missing fonts/Vazirmatn-Regular.woff2 fonts/Vazirmatn-Regular.woff2.b64 "d=open('fonts/Vazirmatn-Regular.woff2','rb').read(4); assert d==b'wOF2', d"
+          decode_if_missing fonts/Vazirmatn-Bold.woff2 fonts/Vazirmatn-Bold.woff2.b64 "d=open('fonts/Vazirmatn-Bold.woff2','rb').read(4); assert d==b'wOF2', d"
+          if [ "$changed" -eq 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add decoded binary assets (cover, Vazirmatn woff2)"
+            git push
           fi
-          base64 -d cover.jpg.b64 > cover.jpg
-          python3 -c "d=open('cover.jpg','rb').read(3); assert d[:2]==b'\xff\xd8', d[:3]"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cover.jpg
-          git commit -m "Add cover.jpg (3000px RGB baseline JPEG, no ICC)"
-          git push
 
   deploy:
-    needs: commit-cover
+    needs: commit-binaries
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -50,10 +65,20 @@ jobs:
           ref: main
       - name: Prepare site
         run: |
-          mkdir -p _site
+          mkdir -p _site/fonts
           if [ ! -f cover.jpg ] && [ -f cover.jpg.b64 ]; then
             base64 -d cover.jpg.b64 > cover.jpg
           fi
+          for w in Vazirmatn-Regular Vazirmatn-Bold; do
+            if [ -f "fonts/${w}.woff2" ]; then
+              cp "fonts/${w}.woff2" _site/fonts/
+            elif [ -f "fonts/${w}.woff2.b64" ]; then
+              base64 -d "fonts/${w}.woff2.b64" > "_site/fonts/${w}.woff2"
+            else
+              echo "missing $w" >&2
+              exit 1
+            fi
+          done
           cp index.html feed.xml cover.jpg _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
