@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>پاناسیا | هر قرص، یه قصه</title>
+    <link>https://mohammadtavakoli1375.github.io/panacea-podcast/</link>
+    <description>پاناسیا | هر قرص، یه قصه — پادکستی درباره‌ی دارو، به زبون ساده، برای همه‌ی مردم. دکتر محمد توکلی، داروساز، در هر قسمت قصه‌ی یه دارو رو تعریف می‌کنه: تاریخچه‌ی کشفش، اینکه توی بدن چطور کار می‌کنه، و اینکه چرا هنوز مهمه.</description>
+    <language>fa</language>
+    <lastBuildDate>Sat, 05 Dec 2026 12:38:09 +0000</lastBuildDate>
+    <generator>panacea-podcast/build_feed.py</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <atom:link href="https://mohammadtavakoli1375.github.io/panacea-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>دکتر محمد توکلی</itunes:author>
+    <itunes:summary>پاناسیا | هر قرص، یه قصه — پادکستی درباره‌ی دارو، به زبون ساده، برای همه‌ی مردم. دکتر محمد توکلی، داروساز، در هر قسمت قصه‌ی یه دارو رو تعریف می‌کنه: تاریخچه‌ی کشفش، اینکه توی بدن چطور کار می‌کنه، و اینکه چرا هنوز مهمه.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:image href="https://mohammadtavakoli1375.github.io/panacea-podcast/cover.jpg"/>
+    <itunes:category text="Health &amp; Fitness">
+      <itunes:category text="Medicine"/>
+    </itunes:category>
+    <itunes:owner>
+      <itunes:name>محمد توکلی</itunes:name>
+      <itunes:email>mtpharma93@gmail.com</itunes:email>
+    </itunes:owner>
+    <image>
+      <url>https://mohammadtavakoli1375.github.io/panacea-podcast/cover.jpg</url>
+      <title>پاناسیا | هر قرص، یه قصه</title>
+      <link>https://mohammadtavakoli1375.github.io/panacea-podcast/</link>
+    </image>
+  </channel>
+</rss>
