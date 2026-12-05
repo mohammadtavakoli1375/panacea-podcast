@@ -38,39 +38,8 @@ jobs:
           git commit -m "Add cover.jpg (3000px RGB baseline JPEG, no ICC)"
           git push
 
-  enable-branch-pages:
-    needs: commit-cover
-    runs-on: ubuntu-latest
-    outputs:
-      enabled: ${{ steps.enable.outputs.enabled }}
-    steps:
-      - name: Enable Pages from main branch root
-        id: enable
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set +e
-          gh api -X POST "repos/${{ github.repository }}/pages" \
-            -H "Accept: application/vnd.github+json" \
-            -f build_type=legacy \
-            -f source[branch]=main \
-            -f source[path]=/
-          gh api -X PUT "repos/${{ github.repository }}/pages" \
-            -H "Accept: application/vnd.github+json" \
-            --input - <<JSON
-          {"build_type":"legacy","source":{"branch":"main","path":"/"}}
-          JSON
-          INFO=$(gh api "repos/${{ github.repository }}/pages" 2>/dev/null)
-          echo "$INFO"
-          if echo "$INFO" | grep -q '"branch": "main"'; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          fi
-
   deploy:
-    needs: [commit-cover, enable-branch-pages]
-    if: needs.enable-branch-pages.outputs.enabled != 'true'
+    needs: commit-cover
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -88,6 +57,8 @@ jobs:
           cp index.html feed.xml cover.jpg _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
